@@ -1,0 +1,5 @@
+/* JamSession basic styling */
+.jamsession-container {
+  flex: 1;
+  padding: 20px;
+}

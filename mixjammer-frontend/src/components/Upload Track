@@ -1,0 +1,75 @@
+import React, { useState } from "react";
+
+export default function UploadTrack() {
+  const [file, setFile] = useState(null);
+  const [bandName, setBandName] = useState("");
+  const [message, setMessage] = useState("");
+  const [fileUrl, setFileUrl] = useState("");
+
+  const handleUpload = async (e) => {
+    e.preventDefault();
+
+    if (!file || !bandName) {
+      setMessage("Please select a file and enter a band name");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("bandName", bandName);
+
+    try {
+      const res = await fetch("http://localhost:3000/upload-track", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        setMessage("✅ Upload successful!");
+        setFileUrl(data.fileUrl);
+      } else {
+        setMessage("❌ Upload failed");
+      }
+    } catch (err) {
+      console.error(err);
+      setMessage("❌ Error uploading file");
+    }
+  };
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h2>Upload Track</h2>
+      <form onSubmit={handleUpload}>
+        <input
+          type="text"
+          placeholder="Band Name"
+          value={bandName}
+          onChange={(e) => setBandName(e.target.value)}
+          required
+        />
+        <br /><br />
+        <input
+          type="file"
+          accept="audio/*"
+          onChange={(e) => setFile(e.target.files[0])}
+          required
+        />
+        <br /><br />
+        <button type="submit">Upload</button>
+      </form>
+
+      <p>{message}</p>
+
+      {fileUrl && (
+        <div>
+          <h3>Play Uploaded Track:</h3>
+          <audio controls src={fileUrl}>
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      )}
+    </div>
+  );
+}
+

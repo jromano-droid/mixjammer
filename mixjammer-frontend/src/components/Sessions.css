@@ -1,0 +1,15 @@
+.create-session {
+  margin-bottom: 20px;
+}
+.create-session input {
+  display: block;
+  margin: 5px 0;
+  padding: 8px;
+  width: 100%;
+  max-width: 300px;
+}
+.create-session button {
+  padding: 8px 16px;
+  margin-top: 10px;
+  cursor: pointer;
+}

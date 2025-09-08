@@ -1,0 +1,17 @@
+.my-bands {
+  padding: 20px;
+}
+
+.my-bands h2 {
+  margin-bottom: 15px;
+}
+
+.my-bands ul {
+  list-style: none;
+  padding: 0;
+}
+
+.my-bands li {
+  margin-bottom: 10px;
+  font-weight: bold;
+}

@@ -1,0 +1,16 @@
+.jam-session {
+  padding: 20px;
+}
+
+.jam-session h2 {
+  margin-bottom: 15px;
+}
+
+.jam-session .track-list {
+  list-style: none;
+  padding: 0;
+}
+
+.jam-session .track-list li {
+  margin-bottom: 10px;
+}
